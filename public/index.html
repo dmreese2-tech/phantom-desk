@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phantom Desk · Upstage Systems</title>
+<link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <img src="assets/logos/phantom-desk-mark.svg" alt="" class="mark">
+  <div class="title"><span class="app">PHANTOM DESK</span><span class="sub" id="deskName">Virtual X32</span></div>
+  <span class="pill" id="emu">…</span>
+  <a class="back" href="https://apps.upstage.systems/">Upstage Systems apps</a>
+</header>
+<main>
+  <section class="card" id="statusCard">
+    <h2>DESK</h2>
+    <dl class="facts">
+      <dt>Clients connect to</dt><dd class="mono" id="listen">…</dd>
+      <dt>Sound</dt><dd id="tracks">…</dd>
+      <dt>Running for</dt><dd id="uptime">…</dd>
+    </dl>
+    <h3>Connected clients</h3>
+    <ul class="clients mono" id="clients"><li class="muted">None yet</li></ul>
+  </section>
+
+  <section class="card" id="listenCard">
+    <h2>LISTEN</h2>
+    <p class="muted">Hear the desk's mix in this browser. Solo a channel on the desk to hear it alone.</p>
+    <div class="row">
+      <button id="listenBtn" class="primary">Listen</button>
+      <label>Hear <select id="monitor">
+        <option value="auto">Main LR, or solo when one is on</option>
+        <option value="main">Main LR</option>
+        <option value="mono">Mono / centre</option>
+        <option value="solo">Solo bus</option>
+      </select></label>
+      <label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8"></label>
+    </div>
+    <div class="row">
+      <button id="playBtn">Pause tracks</button>
+      <button id="restartBtn">Back to the start</button>
+      <button id="reloadBtn">Reload WAV files</button>
+    </div>
+    <div class="mains"><span>L</span><div class="meter h"><i id="mL"></i></div><span>R</span><div class="meter h"><i id="mR"></i></div></div>
+  </section>
+
+  <section class="card wide" id="showCard">
+    <h2>SHOW</h2>
+    <div class="row">
+      <label>GO walks <select id="mode"><option value="0">Cues</option><option value="1">Scenes</option><option value="2">Snippets</option></select></label>
+      <span class="muted">Next up:</span> <strong id="nextUp" class="mono">…</strong>
+    </div>
+    <div class="row go">
+      <button id="prevBtn">Prev</button>
+      <button id="goBtn" class="go-btn">GO</button>
+      <button id="nextBtn">Next</button>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Scenes</h3>
+        <table class="list"><thead><tr><th>#</th><th>Name</th><th>Saved</th><th></th></tr></thead><tbody id="scenes"></tbody></table>
+        <form id="saveScene" class="row">
+          <input id="sceneN" type="number" min="0" max="99" placeholder="#" class="num">
+          <input id="sceneName" placeholder="Scene name" maxlength="31">
+          <button>Save the desk as a scene</button>
+        </form>
+      </div>
+      <div>
+        <h3>Cues</h3>
+        <table class="list"><thead><tr><th>Cue</th><th>Name</th><th>Scene</th><th>Snippet</th><th></th></tr></thead><tbody id="cues"></tbody></table>
+        <form id="addCue" class="row">
+          <input id="cueIndex" type="number" min="0" max="99" placeholder="Slot" class="num">
+          <input id="cueNumber" type="number" step="0.01" placeholder="Cue no." class="num">
+          <input id="cueName" placeholder="Cue name" maxlength="31">
+          <input id="cueScene" type="number" min="0" max="99" placeholder="Scene" class="num">
+          <input id="cueSnippet" type="number" min="0" max="99" placeholder="Snippet" class="num">
+          <button>Set cue</button>
+        </form>
+        <h3>Snippets</h3>
+        <table class="list"><thead><tr><th>#</th><th>Name</th><th>Holds</th><th></th></tr></thead><tbody id="snippets"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card wide">
+    <h2>CHANNELS</h2>
+    <div class="strips" id="strips"></div>
+    <h3>Buses and DCAs</h3>
+    <div class="strips small" id="buses"></div>
+  </section>
+
+  <section class="card wide">
+    <h2>LOG</h2>
+    <p class="muted">Scene and cue activity, clients, and anything a client sent that a real X32 would not understand.</p>
+    <ol class="log mono" id="log"></ol>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

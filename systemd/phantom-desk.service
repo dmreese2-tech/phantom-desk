@@ -1,0 +1,27 @@
+[Unit]
+Description=Phantom Desk, a virtual X32 with audio, scenes and cues
+After=network-online.target x32emu.service
+Wants=network-online.target
+# Restart together with the emulator: Phantom Desk puts the desk back into it on start.
+BindsTo=x32emu.service
+
+[Service]
+Type=simple
+User=phantomdesk
+Group=phantomdesk
+SupplementaryGroups=audio
+Environment=PHANTOM_DESK_CONFIG=/etc/phantom-desk/config.json
+Environment=NODE_ENV=production
+WorkingDirectory=/opt/phantom-desk/app
+ExecStart=/usr/bin/node /opt/phantom-desk/app/bin/phantom-desk.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/phantom-desk
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

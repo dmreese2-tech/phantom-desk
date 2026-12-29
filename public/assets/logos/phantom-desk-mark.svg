@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Phantom Desk">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#181D24" stroke="#2A323C" stroke-width="2"/>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#00A8E8" stroke-width="2" stroke-dasharray="4 5" opacity="0.6"/>
+  <g stroke="#2A323C" stroke-width="4" stroke-linecap="round">
+    <line x1="20" y1="15" x2="20" y2="49"/><line x1="32" y1="15" x2="32" y2="49"/><line x1="44" y1="15" x2="44" y2="49"/>
+  </g>
+  <g fill="#E8A33D"><rect x="14" y="34" width="12" height="7" rx="2"/><rect x="26" y="21" width="12" height="7" rx="2"/><rect x="38" y="29" width="12" height="7" rx="2"/></g>
+</svg>

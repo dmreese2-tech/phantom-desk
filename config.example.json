@@ -1,0 +1,14 @@
+{
+  "deskName": "Phantom Desk",
+  "listen": "auto",
+  "oscPort": 10023,
+  "httpPort": 8023,
+  "httpToken": "",
+  "dataDir": "/var/lib/phantom-desk",
+  "tracksDir": "/var/lib/phantom-desk/tracks",
+  "maxTrackSeconds": 600,
+  "sampleRate": 48000,
+  "output": "none",
+  "aplayDevice": "",
+  "snapshotSeconds": 20
+}

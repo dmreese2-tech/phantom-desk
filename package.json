@@ -1,0 +1,15 @@
+{
+  "name": "phantom-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A virtual Behringer X32 with audio, scenes and cues, for testing Mix Assist. Part of Upstage Systems.",
+  "license": "UNLICENSED",
+  "bin": { "phantom-desk": "bin/phantom-desk.js" },
+  "scripts": {
+    "start": "node bin/phantom-desk.js",
+    "test": "node --test test/*.test.js",
+    "tables": "node tools/gen-x32-tables.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}

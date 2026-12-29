@@ -1,0 +1,21 @@
+[Unit]
+Description=X32 emulator for Phantom Desk (Patrick-Gilles Maillot's X32, loopback only)
+After=network.target
+
+[Service]
+Type=simple
+User=phantomdesk
+Group=phantomdesk
+WorkingDirectory=/var/lib/phantom-desk/emulator
+# Only Phantom Desk talks to the emulator, so it listens on 127.0.0.1 alone.
+ExecStart=/opt/phantom-desk/bin/x32emu -i 127.0.0.1 -v 0
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/phantom-desk/emulator
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
