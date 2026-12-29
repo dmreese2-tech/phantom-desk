@@ -64,7 +64,9 @@ chown -R "$USER_NAME:$USER_NAME" "$DATA"
 if [ "$SKIP_SYSTEMD" != 1 ]; then
   say "Starting the services"
   install -m 0644 "$HERE/systemd/x32emu.service" /etc/systemd/system/x32emu.service
-  install -m 0644 "$HERE/systemd/phantom-desk.service" /etc/systemd/system/phantom-desk.service
+  # Point the service at this server's Node.js, wherever it is installed.
+  sed "s#/usr/bin/node#$(command -v node)#" "$HERE/systemd/phantom-desk.service" > /etc/systemd/system/phantom-desk.service
+  chmod 0644 /etc/systemd/system/phantom-desk.service
   systemctl daemon-reload
   systemctl enable --now x32emu.service
   systemctl enable phantom-desk.service
