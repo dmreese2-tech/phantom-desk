@@ -10,7 +10,7 @@ It runs on an Ubuntu server and answers on the network exactly where an X32 does
 - **The cue list.** Cues in `/-show/showfile/cue/...` that point at a scene and/or snippet, with GO, Next and Prev from the monitor page, from `/-action/gocue n`, or from `/phantom/go`, `/phantom/next` and `/phantom/prev`.
 - **Meters.** `/meters/0`, `/meters/1` and `/meters/2` stream real levels from the mixer.
 - **It keeps its state.** The live desk is saved every 20 seconds and on shutdown, and put back on the next start.
-- **A monitor page** on port 8023: clients, meters, scenes, cues, the GO button, a log, and a warning whenever a client sends something a real X32 would not understand.
+- **A monitor page** on port 8023: clients, meters, scenes, cues, the GO button, a Reset button that starts over with a new desk, a log, and a warning whenever a client sends something a real X32 would not understand.
 
 ## How it fits together
 

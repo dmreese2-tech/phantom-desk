@@ -144,6 +144,13 @@
   $('monitor').onchange = () => api('POST', '/api/monitor', { mode: $('monitor').value });
   $('playBtn').onclick = () => api('POST', '/api/transport', { playing: $('playBtn').dataset.playing !== '1' }).then(loadStatus);
   $('restartBtn').onclick = () => api('POST', '/api/transport', { playing: true, restart: true }).then(loadStatus);
+  $('resetBtn').onclick = async () => {
+    if (!confirm('Reset Phantom Desk? This deletes every stored scene, snippet and cue and sets the mix back to a new desk. It can\u2019t be undone.')) return;
+    const b = $('resetBtn'); b.disabled = true; b.textContent = 'Resetting\u2026';
+    try { await api('POST', '/api/reset', { confirm: 'RESET' }); b.textContent = 'Reset done'; }
+    catch (e) { b.textContent = 'Reset failed: ' + e.message; }
+    setTimeout(() => { b.disabled = false; b.textContent = 'Reset Phantom Desk'; }, 3000);
+  };
   $('reloadBtn').onclick = () => api('POST', '/api/tracks/reload').then(() => setTimeout(loadStatus, 1500));
 
   // ---------- live updates ----------
