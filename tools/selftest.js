@@ -79,6 +79,7 @@ const val = (args) => (args && args[0] ? args[0].value : null);
   check('Scene recall puts the name back', val(await A.ask(NAME)) === 'Selftest');
   const sname = await A.ask('/-show/showfile/scene/099/name');
   check('The desk lists the scene by name', val(sname) === 'Selftest scene', String(val(sname)));
+  check('The desk shows scene 99 as holding data', val(await A.ask('/-show/showfile/scene/099/hasdata')) === 1);
 
   // Snippets, the way Mix Assist stores a mute cue: mutes only, channel 32.
   const S = '/-show/showfile/snippet/099/';
@@ -90,6 +91,8 @@ const val = (args) => (args && args[0] ? args[0].value : null);
   await wait(30);
   const ssave = await A.ask('/save', [osc.S('snippet'), osc.I(99), osc.S('Selftest mute')], 4000);
   check('Saves snippet 99 (mute of channel 32)', !!ssave);
+  check('The desk shows snippet 99 as holding data', val(await A.ask(S + 'hasdata')) === 1);
+  check('Saving keeps the snippet\u2019s mutes-only filter', val(await A.ask(S + 'eventtyp')) === 1 << 7);
   await A.send(ON, [osc.I(1)]);
   await A.send(F, [osc.F(0.2)]);
   await wait(30);

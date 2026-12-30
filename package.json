@@ -1,6 +1,6 @@
 {
   "name": "phantom-desk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "A virtual Behringer X32 with audio, scenes and cues, for testing Mix Assist. Part of Upstage Systems.",
   "license": "UNLICENSED",

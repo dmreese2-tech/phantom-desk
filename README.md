@@ -61,7 +61,7 @@ From the server or any computer with Node.js and a copy of this folder:
 node /opt/phantom-desk/app/tools/selftest.js 192.168.1.50
 ```
 
-(use the server's address). It runs 20 checks: live changes, scene save and recall, a Mix Assist style mute snippet, a cue, and meters. It uses channel 32, scene 99, snippet 99 and cue slot 99 and puts them back.
+(use the server's address). It runs 23 checks: live changes, scene save and recall, a Mix Assist style mute snippet, a cue, and meters. It uses channel 32, scene 99, snippet 99 and cue slot 99 and puts them back.
 
 ### Run it
 
