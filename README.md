@@ -133,6 +133,6 @@ On a computer with one network address, use a loopback alias for Phantom Desk so
 
 ## Credits and licence
 
-The X32 emulator is Patrick-Gilles Maillot's, from [github.com/pmaillot/X32-Behringer](https://github.com/pmaillot/X32-Behringer), under the GNU GPL version 3 or later. Phantom Desk does not include or change its code: the install script downloads and builds it from its author's repository and runs it as its own program. Its author asks commercial users to contact him, which is one more reason Phantom Desk stays a testing tool. `data/x32-tables.json` lists X32 addresses and value types, read from the emulator's source by `tools/gen-x32-tables.js`.
+The X32 emulator is Patrick-Gilles Maillot's, from [github.com/pmaillot/X32-Behringer](https://github.com/pmaillot/X32-Behringer), under the GNU GPL version 3 or later. Phantom Desk does not include or change its code: the install script downloads and builds it from its author's repository and runs it as its own program. Its author asks commercial users to contact him, which is one more reason Phantom Desk stays a testing tool. `data/x32-tables.json` lists X32 addresses and value types, read from the emulator's source by `tools/gen-x32-tables.js`. Because it comes from GPL code, that one file is shared under the GNU GPL version 3 or later too.
 
 Phantom Desk's own code is private to Upstage Systems.
