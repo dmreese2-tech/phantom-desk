@@ -71,6 +71,7 @@
   $('goBtn').onclick = () => api('POST', '/api/go').then(loadShow);
   $('nextBtn').onclick = () => api('POST', '/api/next').then(loadShow);
   $('prevBtn').onclick = () => api('POST', '/api/prev').then(loadShow);
+  $('undoBtn').onclick = () => api('POST', '/api/undo').then(loadShow);
   $('mode').onchange = () => api('POST', '/api/mode', { mode: Number($('mode').value) }).then(() => setTimeout(loadShow, 100));
   $('saveScene').onsubmit = async (e) => {
     e.preventDefault();

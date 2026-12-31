@@ -7,7 +7,7 @@ It runs on an Ubuntu server and answers on the network exactly where an X32 does
 - **Sound.** A 32-channel mixer follows every desk setting: input routing, preamp gain and trim, low cut, gate, compressor, 4-band EQ, mutes, DCAs, mute groups, faders, pan, the 16 mix buses with their send taps, main LR, mono and solo. Feed it a folder of WAV files (one per input) or use the built-in test sounds, and listen in a browser.
 - **Scene save and recall.** `/save scene` captures the whole desk as a real X32 `.scn` file; `/load scene`, `/-action/goscene` and cues bring it back.
 - **Snippets.** `/save snippet` stores just the strips and parameters ticked in the snippet's filters (this is how Mix Assist's mic cues work); `/load snippet` and `/-action/gosnippet` recall them.
-- **The cue list.** Cues in `/-show/showfile/cue/...` that point at a scene and/or snippet, with GO, Next and Prev from the monitor page, from `/-action/gocue n`, or from `/phantom/go`, `/phantom/next` and `/phantom/prev`.
+- **The cue list.** Cues in `/-show/showfile/cue/...` that point at a scene and/or snippet, with GO, Next, Prev and Undo from the monitor page, from X32 Edit (`/-action/gocue n`, `/-action/doundo`), or from `/phantom/go`, `/phantom/next`, `/phantom/prev` and `/phantom/undo`. GO moves the selection on to the next cue. Undo puts back what the last GO changed and selects that cue again; each press goes back one more.
 - **Meters.** `/meters/0`, `/meters/1` and `/meters/2` stream real levels from the mixer.
 - **It keeps its state.** The live desk is saved every 20 seconds and on shutdown, and put back on the next start.
 - **A monitor page** on port 8023: clients, meters, scenes, cues, the GO button, a Reset button that starts over with a new desk, a log, and a warning whenever a client sends something a real X32 would not understand.
@@ -107,6 +107,7 @@ Click **Listen** on the monitor page to hear the main mix (or the solo bus, when
 | --- | --- |
 | `/phantom/go` | GO: fire the selected cue (or scene or snippet, by the desk's show mode) and move to the next |
 | `/phantom/next`, `/phantom/prev` | Move the selection without firing |
+| `/phantom/undo` | Put back what the last GO changed and select that cue again |
 
 Phantom Desk also ignores `/shutdown` and `/-stat/lock 2`, which on a real X32 switch it off, so a test can't take the server down.
 
